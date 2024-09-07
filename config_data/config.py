@@ -1,0 +1,29 @@
+import os
+from dotenv import find_dotenv, load_dotenv
+from database.telebot_database import path_directory
+
+
+if not find_dotenv():
+    exit('Переменные окружения не загружены, не найден файл .env')
+else:
+    load_dotenv()
+
+
+BOT_TOKEN = os.getenv('BOT_TOKEN')
+RAPID_API_KEY = os.getenv("RAPID_API_KEY")
+DB_PATH = os.path.join(path_directory, 'kosharas_bot_database.db')
+print(DB_PATH)
+
+default_command = (
+    ('start', 'Запустить или перезапустить бота'),
+    ('help', 'Показать справку по всем командам'),
+    ('/alerts', 'Настроить уведомления о стримах'),
+    ('last_stream', 'Последний стрим'),
+    ('/top', 'Показать самый просматриваемый клип/стрим'),
+    ('/low', 'Показать самый малопросматриваемый клип/стрим'),
+    ('/history', 'История поиска'),
+
+)
+
+
+start_phrases = ['Что я могу тебе предложить?', 'Куда жмем сейчас?', 'Просто нажми тудой, кудой надо', 'Выбери нужное']
