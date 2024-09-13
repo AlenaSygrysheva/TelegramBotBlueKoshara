@@ -1,8 +1,9 @@
+import random
 import requests
 from config_data.config import *
 import json
 from logging import log
-from loader import bot
+
 
 
 def get_twitch_token():
@@ -28,7 +29,6 @@ def get_last_video():
     last_video_request = requests.get(f'https://api.twitch.tv/helix/videos?user_id={get_streamer_id()}&first=1', headers=headers)
     if last_video_request.status_code == 200:
         last_video_json = json.loads(last_video_request.text)
-        print(last_video_json)
         last_video = last_video_json['data'][0]['url']
         video_name = last_video_json['data'][0]['title']
         return last_video, video_name
@@ -38,6 +38,61 @@ def get_last_video():
 
 
 
-headers = {"Client-ID": twitch_id, "Authorization": f"Bearer {get_twitch_token()}"}
+def get_top_video(period, started_at):
+    top_video_request = requests.get(f'https://api.twitch.tv/helix/clips?broadcaster_id={get_streamer_id()}'
+                                     f'&first=3&sort=views&period={period}&started_at={started_at}', headers=headers)
+    top_video_json =json.loads(top_video_request.text)
+    print(top_video_json)
+    if len(top_video_json['data']) == 3:
+        return top_video_json['data'][0]['url'], top_video_json['data'][1]['url'], top_video_json['data'][2]['url']
+    if len(top_video_json['data']) == 2:
+        top_3 = random.choice(clips_not_found)
+        return top_video_json['data'][0]['url'], top_video_json['data'][1]['url'], top_3
+    if len(top_video_json['data']) == 1:
+        top_3 = random.choice(clips_not_found)
+        top_2 = random.choice(clips_not_found)
+        return top_video_json['data'][0]['url'], top_2, top_3
+    if len(top_video_json['data']) == 0:
+        top_1 = random.choice(clips_not_found)
+        top_2 = random.choice(clips_not_found)
+        top_3 = random.choice(clips_not_found)
+        return top_1, top_2, top_3
 
-# print(get_last_video())
+
+def get_top_all(period):
+    top_video_request = requests.get(f'https://api.twitch.tv/helix/clips?broadcaster_id={get_streamer_id()}'
+                                     f'&first=3&sort=views&period={period}', headers=headers)
+    top_video_json = json.loads(top_video_request.text)
+    return top_video_json['data'][0]['url'], top_video_json['data'][1]['url'], top_video_json['data'][2]['url']
+
+
+def get_low_video(period, started_at):
+    low_video_request = requests.get(f'https://api.twitch.tv/helix/clips?broadcaster_id={get_streamer_id()}'
+                                     f'&sort=views&period={period}&started_at={started_at}', headers=headers)
+    low_video_json = json.loads(low_video_request.text)
+    print(low_video_json)
+    if len(low_video_json['data']) >= 3:
+        return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_video_json['data'][-3]['url']
+    if len(low_video_json['data']) == 2:
+        low_3 = random.choice(clips_not_found)
+        return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_3
+    if len(low_video_json['data']) == 1:
+        low_3 = random.choice(clips_not_found)
+        low_2 = random.choice(clips_not_found)
+        return low_video_json['data'][-1]['url'], low_2, low_3
+    if len(low_video_json['data']) == 0:
+        low_1 = random.choice(clips_not_found)
+        low_2 = random.choice(clips_not_found)
+        low_3 = random.choice(clips_not_found)
+        return low_1, low_2, low_3
+
+
+def get_low_all(period):
+    low_video_request = requests.get(f'https://api.twitch.tv/helix/clips?broadcaster_id={get_streamer_id()}'
+                                     f'&first=3&sort=views&period={period}', headers=headers)
+    low_video_json = json.loads(low_video_request.text)
+    return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_video_json['data'][-3]['url']
+
+
+
+headers = {"Client-ID": twitch_id, "Authorization": f"Bearer {get_twitch_token()}"}
