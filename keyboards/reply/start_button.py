@@ -8,6 +8,7 @@ def gen_markup_rep():
 
     return keyboard
 
+
 def delite_keyboard():
     return ReplyKeyboardRemove()
 

@@ -10,18 +10,20 @@ else:
 
 
 BOT_TOKEN = os.getenv('BOT_TOKEN')
-RAPID_API_KEY = os.getenv("RAPID_API_KEY")
+twitch_id = os.getenv('TWITCH_CLIENT_ID')
+twitch_key = os.getenv('TWITCH_CLIENT_TOKEN')
+streamer_name = os.getenv('STREAMER')
 DB_PATH = os.path.join(path_directory, 'kosharas_bot_database.db')
-print(DB_PATH)
+
 
 default_command = (
     ('start', 'Запустить или перезапустить бота'),
     ('help', 'Показать справку по всем командам'),
-    ('/alerts', 'Настроить уведомления о стримах'),
+    ('alerts', 'Настроить уведомления о стримах'),
     ('last_stream', 'Последний стрим'),
-    ('/top', 'Показать самый просматриваемый клип/стрим'),
-    ('/low', 'Показать самый малопросматриваемый клип/стрим'),
-    ('/history', 'История поиска'),
+    ('top', 'Показать самый просматриваемый клип/стрим'),
+    ('low', 'Показать самый малопросматриваемый клип/стрим'),
+    ('history', 'История поиска'),
 
 )
 
