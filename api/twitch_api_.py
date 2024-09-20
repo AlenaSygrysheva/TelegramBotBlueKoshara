@@ -53,16 +53,17 @@ def get_top_video(period, started_at):
                                      f'&first=3&sort=views&period={period}&started_at={started_at}', headers=headers)
     top_video_json =json.loads(top_video_request.text)
     print(top_video_json)
-    if len(top_video_json['data']) == 3:
+    lenght = len(top_video_json['data'])
+    if lenght == 3:
         return top_video_json['data'][0]['url'], top_video_json['data'][1]['url'], top_video_json['data'][2]['url']
-    if len(top_video_json['data']) == 2:
+    elif lenght == 2:
         top_3 = random.choice(clips_not_found)
         return top_video_json['data'][0]['url'], top_video_json['data'][1]['url'], top_3
-    if len(top_video_json['data']) == 1:
+    elif lenght == 1:
         top_3 = random.choice(clips_not_found)
         top_2 = random.choice(clips_not_found)
         return top_video_json['data'][0]['url'], top_2, top_3
-    if len(top_video_json['data']) == 0:
+    elif lenght == 0:
         top_1 = random.choice(clips_not_found)
         top_2 = random.choice(clips_not_found)
         top_3 = random.choice(clips_not_found)
@@ -80,16 +81,17 @@ def get_low_video(period, started_at):
     low_video_request = requests.get(f'https://api.twitch.tv/helix/clips?broadcaster_id={get_streamer_id()}'
                                      f'&sort=views&period={period}&started_at={started_at}', headers=headers)
     low_video_json = json.loads(low_video_request.text)
-    if len(low_video_json['data']) >= 3:
+    lenght = len(low_video_json['data'])
+    if lenght >= 3:
         return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_video_json['data'][-3]['url']
-    if len(low_video_json['data']) == 2:
+    elif lenght == 2:
         low_3 = random.choice(clips_not_found)
         return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_3
-    if len(low_video_json['data']) == 1:
+    elif lenght == 1:
         low_3 = random.choice(clips_not_found)
         low_2 = random.choice(clips_not_found)
         return low_video_json['data'][-1]['url'], low_2, low_3
-    if len(low_video_json['data']) == 0:
+    elif lenght == 0:
         low_1 = random.choice(clips_not_found)
         low_2 = random.choice(clips_not_found)
         low_3 = random.choice(clips_not_found)
