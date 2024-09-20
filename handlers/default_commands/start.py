@@ -1,5 +1,3 @@
-import requests
-
 from loader import bot
 from telebot.types import Message
 from keyboards.reply.start_button import gen_markup_rep
@@ -19,12 +17,12 @@ def start_message(message: Message):
 
     try:
         User.create(
-            user_id = user_id,
-            user_name = user_name,
-            first_name = first_name,
-            last_name = last_name)
+            user_id=user_id,
+            user_name=user_name,
+            first_name=first_name,
+            last_name=last_name)
         bot.send_photo(message.chat.id, img_url)
-        bot.send_message(message, f'Добро пожаловать в телеграм-бот стримера Blue Koshara! Жмак, что вы вывести меню действий👇🏻👇🏻👇🏻',
+        bot.send_message(message.chat.id, f'Добро пожаловать в телеграм-бот стримера Blue Koshara! Жмак, что вы вывести меню действий👇🏻👇🏻👇🏻',
                      reply_markup=gen_markup_rep())
 
     except IntegrityError:
@@ -37,5 +35,3 @@ def start_message(message: Message):
 @bot.message_handler(func=lambda message: message.text == 'Открыть меню')
 def run_answer(message:Message):
     bot.send_message(message.from_user.id, random.choice(start_phrases), reply_markup=start_markup_inl())
-
-

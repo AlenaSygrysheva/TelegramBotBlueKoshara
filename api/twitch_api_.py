@@ -1,3 +1,4 @@
+
 import random
 import requests
 from config_data.config import *
@@ -21,6 +22,15 @@ def get_streamer_id():
     if streamer_info_request.status_code == 200:
         streamer_info_json = json.loads(streamer_info_request.text)
         return streamer_info_json['data'][0]['id']
+    else:
+        print('Что-то пошло не так!')
+
+
+def get_stream_link():
+    stream_link_request = requests.get(f"https://api.twitch.tv/helix/users?login={streamer_name}", headers=headers)
+    if stream_link_request.status_code == 200:
+        stream_link = f'https://www.twitch.tv/{streamer_name}'
+        return stream_link
     else:
         print('Что-то пошло не так!')
 
@@ -70,7 +80,6 @@ def get_low_video(period, started_at):
     low_video_request = requests.get(f'https://api.twitch.tv/helix/clips?broadcaster_id={get_streamer_id()}'
                                      f'&sort=views&period={period}&started_at={started_at}', headers=headers)
     low_video_json = json.loads(low_video_request.text)
-    print(low_video_json)
     if len(low_video_json['data']) >= 3:
         return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_video_json['data'][-3]['url']
     if len(low_video_json['data']) == 2:
@@ -93,6 +102,20 @@ def get_low_all(period):
     low_video_json = json.loads(low_video_request.text)
     return low_video_json['data'][-1]['url'], low_video_json['data'][-2]['url'], low_video_json['data'][-3]['url']
 
+
+def check_stream_status():
+    streamer_info_request = requests.get(f'https://api.twitch.tv/helix/streams?user_login={streamer_name}', headers=headers, timeout=60)
+    if streamer_info_request.status_code == 200:
+        streamer_info_json = json.loads(streamer_info_request.text)
+        print(streamer_info_json)
+        try:
+            online = streamer_info_json['data'][0]['type']
+            return online
+        except Exception:
+            return None
+
+    else:
+        print('не удалось определить статус стрима')
 
 
 headers = {"Client-ID": twitch_id, "Authorization": f"Bearer {get_twitch_token()}"}
