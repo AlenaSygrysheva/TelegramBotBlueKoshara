@@ -1,14 +1,14 @@
 # Koshara's twitch-telegram bot
 
 
-## Ссылка на телеграм-бот для теста:
+## Ссылка на телеграм-бот:
 https://t.me/kosharas_twitch_bot
 
 
 ***
 
 ## Project status
-In progress.
+Finished
 
 
 ## Description
@@ -32,11 +32,6 @@ For using this bot for your twitch chanel:
 pyTelegramBotAPI 4.22.1
 
 python-dotenv 1.0.1
-
-
-## Usage
-примеры использования
-
 
 
 ## Support

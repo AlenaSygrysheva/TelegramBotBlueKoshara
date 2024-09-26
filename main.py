@@ -7,7 +7,7 @@ from models.user_models import *
 
 if __name__ == "__main__":
     set_default_command(bot)
-    db.create_tables([User])
+    db.create_tables([User, RequestHistory])
     # bot.add_custom_filter(StateFilter(bot))
     bot.infinity_polling()
 
